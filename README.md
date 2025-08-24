@@ -1,6 +1,6 @@
 # Museum Ticket Booking - Chat Based Service
 
-![Museum Hero](https://images.unsplash.com/photo-1582222538994-495953344734?q=80&w=2070&auto=format&fit=crop)
+
 
 A full-stack, multi-page web application designed to serve as the official portal for a national museum. This project provides a modern, interactive, and user-friendly experience for visitors, moving beyond traditional static forms. Its standout feature is an AI-powered chat and voice assistant that allows users to book tickets through a seamless, conversational interface.
 
@@ -108,7 +108,7 @@ MuseumTicketBooking/
 
 ## 👤 Author
 
-* **Your Name**
+* **Anmol Vishwakrma, MCA Student**
 * *Affiliation:* G.L. Bajaj Institute of Technology & Management
 
 ---
