@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Museum | Official Ticket Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Roboto', sans-serif;
+        }
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+            overflow: hidden; /* Prevents scrollbars from animations */
+        }
+        .booking-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            animation: fadeInWrapper 1s ease-out forwards;
+        }
+        @keyframes fadeInWrapper {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .booking-image {
+            flex-basis: 45%;
+            background: url('https://thumbs.dreamstime.com/b/india-time-to-travel-travel-poster-vector-flat-illustration-88205570.jpg') center center/cover;
+        }
+        .booking-form-content {
+            flex-basis: 55%;
+            padding: 3rem;
+        }
+        .form-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #343a40;
+        }
+        .form-header p {
+            color: #6c757d;
+        }
+        .form-row {
+            animation: slideInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Staggered animation delays for form rows */
+        .form-row:nth-child(1) { animation-delay: 0.2s; }
+        .form-row:nth-child(2) { animation-delay: 0.3s; }
+        .form-row:nth-child(3) { animation-delay: 0.4s; }
+        .form-row:nth-child(4) { animation-delay: 0.5s; }
+        .form-row:nth-child(5) { animation-delay: 0.6s; }
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+        }
+        .total-display {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .total-display.calculated {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            padding: 0.75rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:disabled {
+            background-color: #6c757d;
+            border-color: #6c757d;
+        }
+        .btn-primary:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+        }
+        .btn-primary:not(:disabled).ready-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(13, 110, 253, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+        }
+        .page-footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .page-footer a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+        @media (max-width: 992px) {
+            .booking-wrapper {
+                background: url('https://thumbs.dreamstime.com/b/india-time-to-travel-travel-poster-vector-flat-illustration-88205570.jpg') center center/cover;
+                box-shadow: none;
+            }
+            .booking-image {
+                display: none;
+            }
+            .booking-form-content {
+                flex-basis: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                margin: 1.5rem;
+                border-radius: 15px;
+                padding: 2rem;
+                box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="booking-wrapper">
+            <div class="booking-image"></div>
+            <div class="booking-form-content">
+                <div class="form-header mb-4">
+                    <h2>Book Your Visit</h2>
+                    <p>Secure your entry to a world of history and art.</p>
+                </div>
+
+                <form id="bookingForm" novalidate>
+                    <div class="row form-row">
+                        <div class="col-md-6 mb-3">
+                            <label for="visitorType" class="form-label">Visitor Type</label>
+                            <select class="form-select" id="visitorType" name="visitorType" required>
+                                <option value="" selected disabled>-- Select --</option>
+                                <option value="National">National</option>
+                                <option value="International">International</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="visitDate" class="form-label">Date of Visit</label>
+                            <input type="date" class="form-control" id="visitDate" name="visitDate" required>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-row">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="row form-row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="row form-row">
+                        <div class="col-md-6 mb-3">
+                            <label for="numAdults" class="form-label">Number of Adults</label>
+                            <input type="number" class="form-control" id="numAdults" name="numAdults" min="1" value="1" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="numChildren" class="form-label">Number of Children</label>
+                            <input type="number" class="form-control" id="numChildren" name="numChildren" min="0" value="0" required>
+                        </div>
+                    </div>
+                    
+                    <div id="totalDisplay" class="total-display mt-3 form-row">Total: ₹0.00</div>
+                    <input type="hidden" id="totalAmount" name="totalAmount" value="0">
+
+                    <div class="d-grid mt-4 form-row">
+                        <button type="submit" id="payButton" class="btn btn-primary" disabled>Proceed to Payment</button>
+                    </div>
+                </form>
+                <div class="text-center mt-3 form-row">
+                    <a href="retrieve.jsp" class="text-muted small">Retrieve an existing booking</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p class="mb-1">&copy; 2024 National Museum, Government of India. All Rights Reserved.</p>
+        <a href="#">Visitor Guidelines</a> | <a href="#">Privacy Policy</a>
+    </footer>
+    
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <script>
+        // --- Sound Effects Setup (Tone.js) ---
+        const synth = new Tone.Synth().toDestination();
+        const playClickSound = () => synth.triggerAttackRelease("C4", "8n", Tone.now());
+        const playSuccessSound = () => synth.triggerAttackRelease("G4", "8n", Tone.now() + 0.1);
+        const playSubmitSound = () => synth.triggerAttackRelease("E4", "8n", Tone.now());
+
+        // --- JavaScript Logic ---
+        const form = document.getElementById('bookingForm');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const totalAmountInput = document.getElementById('totalAmount');
+        const payButton = document.getElementById('payButton');
+
+        let calculationTimer;
+
+        const handleFormChange = () => {
+            playClickSound(); // Play sound on interaction
+            clearTimeout(calculationTimer);
+            calculationTimer = setTimeout(() => {
+                const formData = new FormData(form);
+                const visitorType = formData.get('visitorType');
+                const visitDate = formData.get('visitDate');
+
+                if (!visitorType || !visitDate) {
+                    totalDisplay.textContent = 'Total: ₹0.00';
+                    totalDisplay.classList.remove('calculated');
+                    payButton.classList.remove('ready-pulse');
+                    payButton.disabled = true;
+                    return;
+                }
+
+                totalDisplay.textContent = 'Calculating...';
+                totalDisplay.classList.remove('calculated');
+                payButton.classList.remove('ready-pulse');
+                payButton.disabled = true;
+
+                fetch('calculateFare', {
+                    method: 'POST',
+                    body: new URLSearchParams(formData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        playSuccessSound(); // Play sound on success
+                        totalDisplay.textContent = `Total: ₹${data.totalAmount}`;
+                        totalDisplay.classList.add('calculated');
+                        totalAmountInput.value = data.totalAmount;
+                        payButton.disabled = false;
+                        payButton.classList.add('ready-pulse'); // Add pulse animation
+                    } else {
+                        totalDisplay.textContent = 'Error calculating fare.';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    totalDisplay.textContent = 'Error connecting to server.';
+                });
+            }, 400);
+        };
+
+        ['visitorType', 'visitDate', 'numAdults', 'numChildren'].forEach(id => {
+            document.getElementById(id).addEventListener('input', handleFormChange);
+            document.getElementById(id).addEventListener('change', handleFormChange);
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            playSubmitSound(); // Play sound on submit
+            payButton.disabled = true;
+            payButton.classList.remove('ready-pulse');
+            payButton.textContent = 'Processing...';
+
+            const formData = new FormData(this);
+            const searchParams = new URLSearchParams(formData);
+
+            fetch('booking', {
+                method: 'POST',
+                body: searchParams
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    const options = {
+                        "key": data.key,
+                        "amount": data.amount,
+                        "currency": "INR",
+                        "name": "National Museum",
+                        "description": "Ticket Booking",
+                        "order_id": data.orderId,
+                        "handler": function (response){
+                            window.location.href = `success.jsp?payment_id=${response.razorpay_payment_id}&order_id=${response.razorpay_order_id}&booking_id=${data.bookingId}`;
+                        },
+                        "prefill": {
+                            "name": formData.get('fullName'),
+                            "email": formData.get('email'),
+                            "contact": formData.get('phone')
+                        },
+                        "theme": { "color": "#0d6efd" }
+                    };
+                    const rzp = new Razorpay(options);
+                    rzp.on('payment.failed', function (response){
+                        alert("Payment Failed: " + response.error.description);
+                        payButton.disabled = false;
+                        payButton.textContent = 'Proceed to Payment';
+                    });
+                    rzp.open();
+                } else {
+                    alert('Error: ' + data.message);
+                    payButton.disabled = false;
+                    payButton.textContent = 'Proceed to Payment';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('A critical error occurred. Please try again later.');
+                payButton.disabled = false;
+                payButton.textContent = 'Proceed to Payment';
+            });
+        });
+        
+        document.getElementById('visitDate').min = new Date().toISOString().split("T")[0];
+    </script>
+</body>
+</html>

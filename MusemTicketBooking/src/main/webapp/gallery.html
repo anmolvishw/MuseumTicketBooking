@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Gallery | National Museum</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #FAF3E0;
+            color: #333;
+        }
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .navbar-brand span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            vertical-align: middle;
+        }
+        .navbar .nav-link {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+            margin: 0 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            transition: color 0.3s ease-out, background-color 0.3s ease-out;
+        }
+        .navbar .nav-link:hover {
+            color: #0056b3;
+            background-color: #e9ecef;
+        }
+        .btn-official {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            background-color: #003366;
+            color: white;
+            border: 2px solid #003366;
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .btn-official:hover {
+            background-color: #004080;
+            border-color: #004080;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .page-header {
+            padding: 6rem 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560419499-73c365822a0a?q=80&w=1974&auto=format&fit=crop') center center/cover;
+            text-align: center;
+            color: white;
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3.5rem;
+        }
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            padding: 4rem 2rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch; /* for smooth scrolling on iOS */
+        }
+        /* Custom scrollbar for a cleaner look */
+        .gallery-container::-webkit-scrollbar {
+            height: 12px;
+        }
+        .gallery-container::-webkit-scrollbar-track {
+            background: #e0d8c9;
+        }
+        .gallery-container::-webkit-scrollbar-thumb {
+            background-color: #8B4513;
+            border-radius: 20px;
+            border: 3px solid #e0d8c9;
+        }
+        .gallery-item {
+            flex: 0 0 auto;
+            width: 400px;
+            height: 600px;
+            margin-right: 2rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            scroll-snap-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .gallery-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        .gallery-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover .gallery-info {
+            transform: translateY(0);
+        }
+        .gallery-info h5 {
+            font-family: 'Playfair Display', serif;
+        }
+        .footer {
+            background-color: #e9ecef;
+            color: #333;
+            padding-top: 3rem;
+        }
+        .footer-main {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 1rem;
+        }
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #0056b3;
+        }
+        .footer-bottom-bar {
+            background-color: #343a40;
+            color: #adb5bd;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png" alt="Emblem of India">
+                <span>National Museum</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="leadership.html">Leadership</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a href="booking.html" class="btn btn-official">Book Tickets</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Museum Gallery</h1>
+            <p class="lead">Scroll horizontally to explore a curated selection of our most treasured artifacts.</p>
+        </div>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1585718352349-389b05f23346?q=80&w=1887&auto=format&fit=crop" alt="The Dancing Girl">
+            <div class="gallery-info">
+                <h5>The Dancing Girl</h5>
+                <p>A bronze statuette from Mohenjo-daro, dating to around 2500 BCE. It is a rare and iconic artifact of the Indus Valley Civilization.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1615092296062-439526a7257f?q=80&w=1887&auto=format&fit=crop" alt="Gupta Period Buddha">
+            <div class="gallery-info">
+                <h5>Gupta Period Buddha</h5>
+                <p>A classic example of the serene and spiritual art from the Gupta Empire, often considered the "Golden Age of India".</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1945&auto=format&fit=crop" alt="Mughal Miniature Painting">
+            <div class="gallery-info">
+                <h5>Mughal Miniature Painting</h5>
+                <p>An intricate and detailed painting from the Mughal era, known for its rich colors and storytelling.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1620662736443-333851221673?q=80&w=2070&auto=format&fit=crop" alt="Chola Bronze Sculpture">
+            <div class="gallery-info">
+                <h5>Chola Bronze Sculpture</h5>
+                <p>Masterpieces of metal casting, these South Indian bronzes from the Chola dynasty are celebrated for their grace and beauty.</p>
+            </div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1593393638090-07c469f6975d?q=80&w=2070&auto=format&fit=crop" alt="Nataraja">
+            <div class="gallery-info">
+                <h5>Nataraja, Lord of the Dance</h5>
+                <p>A depiction of the Hindu god Shiva as the cosmic ecstatic dancer. His dance is called Tandavam or Nadanta, depending on the context.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Know the Museum</h5>
+                        <ul class="footer-links">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">History</a></li>
+                            <li><a href="#">Collections</a></li>
+                            <li><a href="#">Visitor Guidelines</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Plan Your Visit</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Getting Here</a></li>
+                            <li><a href="index.html#fees">Entry Ticket Fee</a></li>
+                            <li><a href="#">Timings</a></li>
+                            <li><a href="#">Do's & Don'ts</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Helpdesk</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Feedback</a></li>
+                            <li><a href="#">General FAQ's</a></li>
+                            <li><a href="#">Disclaimer</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Official Contacts</h5>
+                        <div class="footer-contact-card bg-success">
+                            <p class="mb-1">General Inquiry</p>
+                            <a href="tel:+911123019272">+91-11-2301-9272</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <p class="mb-1 small">This is the official website of National Museum, Ministry of Culture, Government of India.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+</html>

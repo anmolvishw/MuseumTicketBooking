@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | National Museum</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #FAF3E0;
+            color: #333;
+        }
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .navbar-brand span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            vertical-align: middle;
+        }
+        .navbar .nav-link {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+            margin: 0 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            transition: color 0.3s ease-out, background-color 0.3s ease-out;
+        }
+        .navbar .nav-link:hover {
+            color: #0056b3;
+            background-color: #e9ecef;
+        }
+        .btn-official {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            background-color: #003366;
+            color: white;
+            border: 2px solid #003366;
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .btn-official:hover {
+            background-color: #004080;
+            border-color: #004080;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .page-header {
+            padding: 6rem 0;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1518998053901-5348d3961a04?q=80&w=1974&auto=format&fit=crop') center center/cover;
+            text-align: center;
+            color: white;
+        }
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3.5rem;
+        }
+        .section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #dee2e6;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .timeline-item:nth-child(even) {
+            padding-left: calc(50% + 30px);
+            text-align: left;
+        }
+        .timeline-item:nth-child(odd) {
+            padding-right: calc(50% + 30px);
+            text-align: right;
+        }
+        .timeline-content {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .timeline-dot {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            border: 4px solid #fff;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: calc(50% - 10px);
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            left: calc(50% - 10px);
+        }
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #0d6efd;
+        }
+        .timeline-img {
+            max-height: 150px;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        .footer {
+            background-color: #e9ecef;
+            color: #333;
+            padding-top: 3rem;
+        }
+        .footer-main {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 1rem;
+        }
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #0056b3;
+        }
+        .footer-bottom-bar {
+            background-color: #343a40;
+            color: #adb5bd;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png" alt="Emblem of India">
+                <span>National Museum</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="leadership.html">Leadership</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a href="booking.html" class="btn btn-official">Book Tickets</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Our Legacy</h1>
+            <p class="lead">Discover the history and mission behind India's premier cultural institution.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6"><img src="https://images.unsplash.com/photo-1582222538994-495953344734?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow-lg" alt="Museum Exterior"></div>
+                <div class="col-lg-6">
+                    <h3 class="fw-bold">Our Mission</h3>
+                    <p>The National Museum in New Delhi, also known as the National Museum of India, is one of the largest museums in India. Established in 1949, it holds a variety of articles ranging from the pre-historic era to modern works of art. It functions under the Ministry of Culture, Government of India. The museum has in its possession over 200,000 works of art, of Indian as well as foreign origin, covering more than 5,000 years.</p>
+                    <h3 class="fw-bold mt-4">Our Vision</h3>
+                    <p>To be a world-class cultural institution and a symbol of our nation's pride, fostering a deeper understanding of human history and creativity. We are committed to preserving our heritage for future generations and promoting cultural exchange on a global scale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Timeline -->
+    <section class="section bg-white">
+        <div class="container">
+            <h2 class="section-title">A Walk Through History</h2>
+            <div class="timeline">
+                <div class="timeline-item section">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1946</div>
+                        <h5>The Idea is Born</h5>
+                        <p>The idea for a National Museum was first proposed by the Gwyer Committee. The committee recommended the formation of a museum to house and display artifacts from across the country.</p>
+                        <img src="https://placehold.co/600x400/e9ecef/333?text=Committee+Meeting" class="img-fluid timeline-img" alt="Committee Meeting">
+                    </div>
+                </div>
+                <div class="timeline-item section">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1949</div>
+                        <h5>Inauguration</h5>
+                        <p>The National Museum was inaugurated in the Rashtrapati Bhavan by C. Rajagopalachari, the Governor-General of India, on August 15, 1949.</p>
+                        <img src="https://images.unsplash.com/photo-1629822396833-35639133a4a4?q=80&w=2070&auto=format&fit=crop" class="img-fluid timeline-img" alt="Rashtrapati Bhavan">
+                    </div>
+                </div>
+                <div class="timeline-item section">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1955</div>
+                        <h5>Foundation Stone</h5>
+                        <p>The foundation stone for the current museum building was laid by the first Prime Minister of India, Jawaharlal Nehru, on May 12, 1955.</p>
+                        <img src="https://images.unsplash.com/photo-1629828225946-9172b6385810?q=80&w=1964&auto=format&fit=crop" class="img-fluid timeline-img" alt="Jawaharlal Nehru">
+                    </div>
+                </div>
+                <div class="timeline-item section">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">1960</div>
+                        <h5>Grand Opening</h5>
+                        <p>The present museum building on Janpath was formally opened to the public on December 18, 1960, becoming a permanent home for India's treasures.</p>
+                        <img src="https://images.unsplash.com/photo-1582222538994-495953344734?q=80&w=2070&auto=format&fit=crop" class="img-fluid timeline-img" alt="National Museum Building">
+                    </div>
+                </div>
+                 <div class="timeline-item section">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2010s</div>
+                        <h5>Modernization</h5>
+                        <p>The museum underwent significant modernization, including the digitization of its collections and the introduction of new galleries and visitor-friendly technologies.</p>
+                        <img src="https://images.unsplash.com/photo-1560419499-73c365822a0a?q=80&w=1974&auto=format&fit=crop" class="img-fluid timeline-img" alt="Modern Museum Exhibit">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section text-center">
+        <div class="container">
+            <h2 class="section-title">Experience Our Collection</h2>
+            <p class="lead mb-4">From ancient sculptures to contemporary art, our galleries offer a unique glimpse into the soul of India. Plan your visit or explore our highlights online.</p>
+            <a href="booking.html" class="btn btn-official me-3">Book Your Tickets</a>
+            <a href="gallery.html" class="btn btn-outline-secondary">View Gallery</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Know the Museum</h5>
+                        <ul class="footer-links">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">History</a></li>
+                            <li><a href="#">Collections</a></li>
+                            <li><a href="#">Visitor Guidelines</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Plan Your Visit</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Getting Here</a></li>
+                            <li><a href="index.html#fees">Entry Ticket Fee</a></li>
+                            <li><a href="#">Timings</a></li>
+                            <li><a href="#">Do's & Don'ts</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Helpdesk</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Feedback</a></li>
+                            <li><a href="#">General FAQ's</a></li>
+                            <li><a href="#">Disclaimer</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Official Contacts</h5>
+                        <div class="footer-contact-card bg-success">
+                            <p class="mb-1">General Inquiry</p>
+                            <a href="tel:+911123019272">+91-11-2301-9272</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <p class="mb-1 small">This is the official website of National Museum, Ministry of Culture, Government of India.</p>
+            <p class="mb-0 small">Website Visitors: <span id="visitor-counter" class="visitor-count">0</span></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Website Visitor Counter Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const counterElement = document.getElementById('visitor-counter');
+            let visitorCount = localStorage.getItem('visitorCount');
+
+            if (visitorCount) {
+                visitorCount = parseInt(visitorCount) + 1;
+            } else {
+                visitorCount = Math.floor(Math.random() * (25000 - 15000 + 1)) + 15000;
+            }
+
+            localStorage.setItem('visitorCount', visitorCount);
+            if(counterElement) {
+                counterElement.textContent = visitorCount.toLocaleString();
+            }
+        });
+    </script>
+</body>
+</html>

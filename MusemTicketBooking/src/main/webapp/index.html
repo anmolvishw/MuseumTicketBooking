@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Museum | Official Website | Government of India</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- New Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif; /* New body font */
+            background-color: #FAF3E0; /* New parchment-like background color */
+            color: #333;
+        }
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .navbar-brand img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .navbar-brand span {
+            font-family: 'Playfair Display', serif; /* New heading font */
+            font-weight: 700;
+            font-size: 1.5rem;
+            vertical-align: middle;
+        }
+        .navbar .nav-link {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #333;
+            margin: 0 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            transition: color 0.3s ease-out, background-color 0.3s ease-out;
+        }
+        .navbar .nav-link:hover {
+            color: #0056b3;
+            background-color: #e9ecef;
+        }
+        .btn-official {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            background-color: #003366; /* Deep blue */
+            color: white;
+            border: 2px solid #003366;
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .btn-official:hover {
+            background-color: #004080;
+            border-color: #004080;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .marquee-section {
+            background-color: #343a40;
+            color: white;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        .hero {
+            position: relative;
+            height: 90vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .video-bg-iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        @media (min-aspect-ratio: 16/9) {
+          .video-bg-iframe { height: 56.25vw; }
+        }
+        @media (max-aspect-ratio: 16/9) {
+          .video-bg-iframe { width: 177.78vh; }
+        }
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .counter-section {
+            background-color: #ffffff;
+            padding: 4rem 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+        .info-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            height: 100%;
+        }
+        .info-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0d6efd;
+        }
+        .pricing-card {
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            overflow: hidden;
+            border: 1px solid #eee;
+            background: #fff;
+        }
+        .pricing-card .card-header {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .pricing-card .card-header h3 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .pricing-flag {
+            height: 24px;
+        }
+        .pricing-card .list-group-item {
+            padding: 1.25rem 1.5rem;
+            font-size: 1.1rem;
+        }
+        .pricing-card .price-tag {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0d6efd;
+        }
+        .highlight-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            color: white;
+            min-height: 350px;
+            background-size: cover;
+            background-position: center;
+        }
+        .highlight-card .card-body {
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 1.5rem;
+        }
+        .highlight-card .card-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        .footer {
+            background-color: #e9ecef;
+            color: #333;
+            padding-top: 3rem; /* Reduced padding */
+        }
+        .footer-main {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 1rem;
+        }
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #0056b3;
+        }
+        .footer-contact-card {
+            background-color: #dc3545;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .footer-contact-card p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .footer-contact-card a {
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .footer-bottom-bar {
+            background-color: #343a40;
+            color: #adb5bd;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+        .footer-bottom-bar .visitor-count {
+            display: inline-block;
+            background-color: #495057;
+            padding: 0.25rem 0.75rem;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .state-logo {
+            height: 40px;
+            margin-right: 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .state-logo:hover {
+            opacity: 1;
+        }
+        
+       /* --- Chat Widget Styles --- */
+       .chat-toggle-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #003366;
+            color: white;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        .chat-toggle-button:hover {
+            transform: scale(1.1);
+        }
+        .chat-widget-container {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 370px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 999;
+            transform: scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+            transform-origin: bottom right;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .chat-widget-container.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .chat-header {
+            background-color: #003366;
+            color: white;
+            padding: 1rem;
+            font-weight: 500;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+        }
+        .chat-message.bot .message-content {
+            background-color: #e9ecef;
+            color: #333;
+            border-radius: 15px 15px 15px 0;
+        }
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+        .chat-message.user .message-content {
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 15px 15px 0 15px;
+        }
+        .message-content {
+            padding: 0.75rem 1rem;
+            max-width: 80%;
+        }
+        .suggestion-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .chip {
+            background-color: #fff;
+            border: 1px solid #0d6efd;
+            color: #0d6efd;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .chip:hover {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+        .chat-input-area {
+            display: flex;
+            padding: 0.5rem;
+            border-top: 1px solid #eee;
+        }
+        .chat-input-area input {
+            border: none;
+            flex-grow: 1;
+            padding: 0.5rem;
+        }
+        .chat-input-area input:focus {
+            outline: none;
+        }
+        .chat-input-area button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #0d6efd;
+            cursor: pointer;
+        }
+        
+         /* --- Chat Widget Styles ENDED --- */
+        
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/1200px-Emblem_of_India.svg.png" alt="Emblem of India">
+                <span>National Museum</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="leadership.html">Leadership</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3"><a href="booking.html" class="btn btn-official">Book Tickets</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marquee Section -->
+    <div class="marquee-section">
+        <div class="container">
+            <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
+                <span class="me-5"><i class="bi bi-megaphone-fill"></i> Special exhibition on Indus Valley Civilization now open!</span>
+                <span class="me-5"><i class="bi bi-tag-fill"></i> Get 10% off on group bookings of 20 or more.</span>
+                <span><i class="bi bi-info-circle-fill"></i> The museum will be closed on August 15th for Independence Day.</span>
+            </marquee>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="video-overlay"></div>
+        <iframe 
+            class="video-bg-iframe" 
+            src="https://www.youtube.com/embed/3QywK7fE-Ik?autoplay=1&mute=1&loop=1&playlist=3QywK7fE-Ik&controls=0&showinfo=0&autohide=1&modestbranding=1" 
+            frameborder="0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen>
+        </iframe>
+        <div class="container hero-content">
+            <h1>India's Cultural Epicenter</h1>
+            <p class="lead">Step into 5,000 years of history. A treasure trove of art, culture, and knowledge awaits.</p>
+            <a href="retrieve.jsp" class="btn btn-outline-light btn-lg">Retrieve Existing Ticket</a>
+        </div>
+    </header>
+
+    <!-- Live Counter Section -->
+    <section class="counter-section" data-counted="false">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 text-center mb-4 mb-lg-0">
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                    <div id="visitors-today" class="counter-number">0</div>
+                    <div class="text-muted">Visitors Today</div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center mb-4 mb-lg-0">
+                    <i class="bi bi-ticket-detailed-fill fs-1 text-primary"></i>
+                    <div id="bookings-today" class="counter-number">0</div>
+                    <div class="text-muted">Bookings Today</div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center mb-4 mb-md-0">
+                    <i class="bi bi-collection-fill fs-1 text-primary"></i>
+                    <div class="counter-number">200K+</div>
+                    <div class="text-muted">Artifacts</div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <i class="bi bi-calendar3-fill fs-1 text-primary"></i>
+                    <div class="counter-number">5000+</div>
+                    <div class="text-muted">Years of History</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Your Visit Section -->
+    <section id="plan" class="section">
+        <div class="container">
+            <h2 class="section-title">Plan Your Visit</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-clock-history"></i>
+                        <h5>Timings</h5>
+                        <p class="text-muted mb-0">10:00 AM - 6:00 PM<br>(Tuesday to Sunday)</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <h5>Location</h5>
+                        <p class="text-muted mb-0">Janpath, Central Secretariat, New Delhi, 110011</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-person-wheelchair"></i>
+                        <h5>Accessibility</h5>
+                        <p class="text-muted mb-0">Wheelchair access and other facilities available for visitors with special needs.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="info-card">
+                        <i class="bi bi-cup-hot-fill"></i>
+                        <h5>Facilities</h5>
+                        <p class="text-muted mb-0">Cloakroom, cafeteria, and souvenir shop are available on the premises.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Things To Do Section -->
+    <section id="highlights" class="section bg-white">
+        <div class="container">
+            <h2 class="section-title">Top Things to Do</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card highlight-card" style="background-image: url('https://images.unsplash.com/photo-1585718352349-389b05f23346?q=80&w=1887&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <h4 class="card-title">Harappan Gallery</h4>
+                            <p class="card-text">Witness the iconic Dancing Girl and other treasures from the Indus Valley Civilization.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card highlight-card" style="background-image: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=1945&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <h4 class="card-title">Miniature Paintings</h4>
+                            <p class="card-text">Explore over 17,000 exquisite paintings from various Indian schools of art.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card highlight-card" style="background-image: url('https://images.unsplash.com/photo-1615092296062-439526a7257f?q=80&w=1887&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <h4 class="card-title">Gupta Sculptures</h4>
+                            <p class="card-text">Admire the classical beauty and serene expressions of the Golden Age of India.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card highlight-card" style="background-image: url('https://images.unsplash.com/photo-1620662736443-333851221673?q=80&w=2070&auto=format&fit=crop');">
+                        <div class="card-body">
+                            <h4 class="card-title">Attend a Guided Tour</h4>
+                            <p class="card-text">Join our expert guides for a free tour to uncover the stories behind the artifacts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entry Fees Section -->
+    <section id="fees" class="section">
+        <div class="container">
+            <h2 class="section-title">Entry Fees</h2>
+            <div class="row justify-content-center g-4">
+                <div class="col-lg-5">
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <h3>
+                                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png" alt="Indian Flag" class="pricing-flag">
+                                Indian Nationals
+                            </h3>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Adult (Above 12 years)
+                                <span class="price-tag">₹ 150</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Child (Up to 12 years)
+                                <span class="price-tag">₹ 50</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="pricing-card">
+                        <div class="card-header">
+                            <h3><i class="bi bi-globe-americas"></i> Foreign Nationals</h3>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Adult (Above 12 years)
+                                <span class="price-tag">₹ 500</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Child (Up to 12 years)
+                                <span class="price-tag">₹ 200</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-muted mt-4">
+                <i class="bi bi-info-circle-fill"></i> Free entry for students with valid ID cards. Group discounts are available.
+            </p>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="section bg-white">
+        <div class="container text-center">
+            <h2 class="section-title">Careers</h2>
+            <p class="lead mb-4">Join our team of passionate professionals dedicated to preserving and showcasing India's rich heritage. We offer a dynamic work environment and opportunities for growth.</p>
+            <a href="mailto:careers@nationalmuseum.gov.in" class="btn btn-official">View Openings & Apply</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer section">
+        <div class="container">
+            <div class="footer-main">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Know the Museum</h5>
+                        <ul class="footer-links">
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">History</a></li>
+                            <li><a href="#">Collections</a></li>
+                            <li><a href="#">Visitor Guidelines</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Plan Your Visit</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Getting Here</a></li>
+                            <li><a href="#fees">Entry Ticket Fee</a></li>
+                            <li><a href="#">Timings</a></li>
+                            <li><a href="#">Do's & Don'ts</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Helpdesk</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Feedback</a></li>
+                            <li><a href="#">General FAQ's</a></li>
+                            <li><a href="#">Disclaimer</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <h5>Official Contacts</h5>
+                        <div class="footer-contact-card bg-success">
+                            <p class="mb-1">General Inquiry</p>
+                            <a href="tel:+911123019272">+91-11-2301-9272</a>
+                        </div>
+                        <div class="footer-contact-card">
+                            <p class="mb-1">Delhi Police Helpline</p>
+                            <a href="tel:112">112</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container py-4">
+                 <div class="row">
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <h5>Our Location</h5>
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.898319119638!2d77.21773531508201!3d28.6028649824298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2daa8c40073%3A0x8444737528424b58!2sNational%20Museum!5e0!3m2!1sen!2sin!4v1678886543210!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <h5>State & National Tourism Portals</h5>
+                        <div>
+                            <a href="#" target="_blank"><img src="https://placehold.co/100x50/FFF/333?text=UP" alt="Uttar Pradesh Tourism" class="state-logo"></a>
+                            <a href="#" target="_blank"><img src="https://placehold.co/100x50/FFF/333?text=Rajasthan" alt="Rajasthan Tourism" class="state-logo"></a>
+                            <a href="#" target="_blank"><img src="https://placehold.co/100x50/FFF/333?text=Kerala" alt="Kerala Tourism" class="state-logo"></a>
+                            <a href="https://www.incredibleindia.org/" target="_blank"><img src="https://placehold.co/100x50/FFF/333?text=Incredible+India" alt="Incredible India" class="state-logo"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <p class="mb-1 small">This is the official website of National Museum, Ministry of Culture, Government of India.</p>
+            <p class="mb-0 small">Website Visitors: <span id="visitor-counter" class="visitor-count">0</span></p>
+        </div>
+    </footer>
+
+
+  <!-- Chat Widget -->
+   <!-- Chat Widget -->
+    <button id="chat-toggle-button" class="chat-toggle-button">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+    <div id="chat-widget-container" class="chat-widget-container">
+        <div class="chat-header">
+            Booking Assistant
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <!-- Messages will be added here by JavaScript -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type your message...">
+            <button id="mic-button"><i class="bi bi-mic-fill"></i></button>
+            <button id="send-button"><i class="bi bi-send-fill"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- Chatbot Logic ---
+        const chatContainer = document.getElementById('chat-widget-container');
+        const chatToggleButton = document.getElementById('chat-toggle-button');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-button');
+        const micButton = document.getElementById('mic-button');
+
+        let chatState = {};
+
+        const addMessage = (text, sender) => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const addSuggestedReplies = (replies) => {
+            const chipsContainer = document.createElement('div');
+            chipsContainer.className = 'suggestion-chips';
+            replies.forEach(reply => {
+                const chip = document.createElement('div');
+                chip.className = 'chip';
+                chip.textContent = reply;
+                chip.onclick = () => {
+                    addMessage(reply, 'user');
+                    processUserInput(reply);
+                };
+                chipsContainer.appendChild(chip);
+            });
+            chatMessages.appendChild(chipsContainer);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        const clearSuggestions = () => {
+            const existingChips = chatMessages.querySelector('.suggestion-chips');
+            if (existingChips) {
+                existingChips.remove();
+            }
+        };
+
+        const resetChat = () => {
+            chatState = { step: 'start', details: {} };
+            chatMessages.innerHTML = '';
+            addMessage("Hello! I'm your booking assistant. Would you like to book a ticket?", 'bot');
+            addSuggestedReplies(['Yes, book a ticket', 'No, thank you']);
+        };
+
+        const toggleChat = () => {
+            chatContainer.classList.toggle('open');
+            if (chatContainer.classList.contains('open')) {
+                resetChat();
+            }
+        };
+
+        chatToggleButton.addEventListener('click', toggleChat);
+
+        const handleUserInput = () => {
+            const userInput = chatInput.value.trim();
+            if (userInput) {
+                addMessage(userInput, 'user');
+                processUserInput(userInput);
+                chatInput.value = '';
+            }
+        };
+
+        sendButton.addEventListener('click', handleUserInput);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserInput();
+        });
+
+        const processUserInput = async (input) => {
+            clearSuggestions();
+            const lowerInput = input.toLowerCase();
+
+            if (lowerInput.includes('cancel') || lowerInput.includes('terminate')) {
+                addMessage("Booking has been cancelled. Is there anything else I can help with?", 'bot');
+                resetChat();
+                return;
+            }
+
+            switch (chatState.step) {
+                case 'start':
+                    if (lowerInput.includes('yes')) {
+                        addMessage("Great! Are you an Indian National or a Foreign National?", 'bot');
+                        addSuggestedReplies(['Indian National', 'Foreign National', 'Cancel']);
+                        chatState.step = 'visitorType';
+                    } else {
+                        addMessage("Okay. Have a great day!", 'bot');
+                    }
+                    break;
+                
+                case 'visitorType':
+                    if (lowerInput.includes('indian') || lowerInput.includes('national')) chatState.details.visitorType = 'National';
+                    else if (lowerInput.includes('foreign') || lowerInput.includes('international')) chatState.details.visitorType = 'International';
+                    else {
+                         addMessage("Sorry, I didn't get that. Please choose one of the options.", 'bot');
+                         addSuggestedReplies(['Indian National', 'Foreign National', 'Cancel']);
+                         return;
+                    }
+                    addMessage(`Got it: ${chatState.details.visitorType}. For which date? (Please use YYYY-MM-DD format).`, 'bot');
+                    chatState.step = 'visitDate';
+                    break;
+
+                case 'visitDate':
+                    const today = new Date().toISOString().split('T')[0];
+                    if (/^\d{4}-\d{2}-\d{2}$/.test(input) && input >= today) {
+                        chatState.details.visitDate = input;
+                        addMessage(`Date set for ${input}. How many adults will be visiting?`, 'bot');
+                        chatState.step = 'numAdults';
+                    } else {
+                        addMessage("Please enter a valid date in YYYY-MM-DD format. Past dates are not allowed.", 'bot');
+                    }
+                    break;
+
+                case 'numAdults':
+                    const adults = parseInt(input);
+                    if (!isNaN(adults) && adults > 0) {
+                        chatState.details.numAdults = adults;
+                        addMessage(`Okay, ${adults} adult(s). How many children (under 12)?`, 'bot');
+                        chatState.step = 'numChildren';
+                    } else {
+                        addMessage("Please enter a valid number of adults.", 'bot');
+                    }
+                    break;
+
+                case 'numChildren':
+                    const children = parseInt(input);
+                    if (!isNaN(children) && children >= 0) {
+                        chatState.details.numChildren = children;
+                        addMessage("Calculating the total fare...", 'bot');
+                        const fareData = new URLSearchParams(chatState.details);
+                        const response = await fetch('calculateFare', { method: 'POST', body: fareData });
+                        const result = await response.json();
+                        if (result.status === 'success') {
+                            chatState.details.totalAmount = result.totalAmount;
+                            addMessage(`The total amount is ₹${result.totalAmount}. To proceed, please provide your full name.`, 'bot');
+                            chatState.step = 'fullName';
+                        } else {
+                            addMessage("Sorry, I couldn't calculate the fare. Let's start over.", 'bot');
+                            resetChat();
+                        }
+                    } else {
+                        addMessage("Please enter a valid number of children (0 or more).", 'bot');
+                    }
+                    break;
+
+                case 'fullName':
+                    chatState.details.fullName = input;
+                    addMessage(`Thank you, ${input}. What is your email address?`, 'bot');
+                    chatState.step = 'email';
+                    break;
+
+                case 'email':
+                    if (/\S+@\S+\.\S+/.test(input)) {
+                        chatState.details.email = input;
+                        addMessage("And your phone number?", 'bot');
+                        chatState.step = 'phone';
+                    } else {
+                        addMessage("Please enter a valid email address.", 'bot');
+                    }
+                    break;
+
+                case 'phone':
+                    if (/^\d{10,}$/.test(input.replace(/\s/g, ''))) {
+                        chatState.details.phone = input;
+                        addMessage(`Great! Here are your booking details:<br>
+                            Name: ${chatState.details.fullName}<br>
+                            Date: ${chatState.details.visitDate}<br>
+                            Adults: ${chatState.details.numAdults}, Children: ${chatState.details.numChildren}<br>
+                            Total: ₹${chatState.details.totalAmount}<br>
+                            Do you want to confirm and proceed to payment?`, 'bot');
+                        addSuggestedReplies(['Yes, confirm', 'No, cancel']);
+                        chatState.step = 'confirmBooking';
+                    } else {
+                        addMessage("Please enter a valid phone number.", 'bot');
+                    }
+                    break;
+                
+                case 'confirmBooking':
+                    if (lowerInput.includes('yes') || lowerInput.includes('confirm')) {
+                        addMessage("Perfect! Preparing your payment link. Please wait...", 'bot');
+                        const bookingData = new URLSearchParams(chatState.details);
+                        const bookingResponse = await fetch('booking', { method: 'POST', body: bookingData });
+                        const bookingResult = await bookingResponse.json();
+
+                        if (bookingResult.status === 'success') {
+                            const options = {
+                                "key": bookingResult.key,
+                                "amount": bookingResult.amount,
+                                "currency": "INR",
+                                "name": "National Museum",
+                                "description": "Ticket Booking",
+                                "order_id": bookingResult.orderId,
+                                "handler": function (response){
+                                    addMessage(`Payment successful! Your booking is confirmed. You can view your ticket <a href="success.jsp?payment_id=${response.razorpay_payment_id}&order_id=${response.razorpay_order_id}&booking_id=${bookingResult.bookingId}" target="_blank">here</a>.`, 'bot');
+                                },
+                                "prefill": {
+                                    "name": chatState.details.fullName,
+                                    "email": chatState.details.email,
+                                    "contact": chatState.details.phone
+                                },
+                                "theme": { "color": "#003366" }
+                            };
+                            const rzp = new Razorpay(options);
+                            rzp.open();
+                            chatState.step = 'done';
+                        } else {
+                            addMessage("Sorry, something went wrong. Please try again.", 'bot');
+                            resetChat();
+                        }
+                    } else {
+                        addMessage("Booking cancelled. Let's start over.", 'bot');
+                        resetChat();
+                    }
+                    break;
+            }
+        };
+
+        // --- Voice Recognition ---
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.lang = 'en-US';
+
+            micButton.addEventListener('click', () => {
+                chatInput.placeholder = 'Listening...';
+                micButton.style.color = '#dc3545';
+                recognition.start();
+            });
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                addMessage(transcript, 'user');
+                processUserInput(transcript);
+            };
+
+            recognition.onerror = (event) => {
+                addMessage("Sorry, I couldn't hear that. Please type your response or try again.", 'bot');
+            };
+            
+            recognition.onend = () => {
+                chatInput.placeholder = 'Type your message...';
+                micButton.style.color = '#0d6efd';
+            };
+        } else {
+            micButton.style.display = 'none';
+        }
+   
+        // Animated Counter Logic
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    if (entry.target.classList.contains('counter-section') && entry.target.dataset.counted === 'false') {
+                        const visitorsToday = Math.floor(Math.random() * (2500 - 1500 + 1)) + 1500;
+                        const bookingsToday = Math.floor(Math.random() * (800 - 400 + 1)) + 400;
+
+                        const visitorsElement = document.getElementById('visitors-today');
+                        const bookingsElement = document.getElementById('bookings-today');
+                        
+                        animateCounter(visitorsElement, 0, visitorsToday, 2000);
+                        animateCounter(bookingsElement, 0, bookingsToday, 2000);
+                        
+                        entry.target.dataset.counted = 'true';
+                    }
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.section, .counter-section, .footer').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Website Visitor Counter Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const counterElement = document.getElementById('visitor-counter');
+            let visitorCount = localStorage.getItem('visitorCount');
+
+            if (visitorCount) {
+                visitorCount = parseInt(visitorCount) + 1;
+            } else {
+                visitorCount = Math.floor(Math.random() * (25000 - 15000 + 1)) + 15000;
+            }
+
+            localStorage.setItem('visitorCount', visitorCount);
+            counterElement.textContent = visitorCount.toLocaleString();
+        });
+    </script>
+</body>
+</html>
